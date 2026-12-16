@@ -22,6 +22,10 @@
     12: { label: 'Pack x12', units: 12, discount: 0.18 },
   };
 
+  // Tienda Nube: completar con los links reales. Mientras estén vacíos, "Si sos consumidor" lleva al panel de compra.
+  const TIENDANUBE_URL = '';      // tienda para consumidores
+  const TIENDANUBE_PDV_URL = '';  // tienda o catálogo para puntos de venta
+
   const $ = (s) => document.querySelector(s);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const HAS_PRICE = typeof UNIT_PRICE === 'number';
@@ -364,6 +368,7 @@
 
   // links a "#comprar" → final del hero (donde aparece el producto)
   function goToBuy(e) {
+    if (e.currentTarget.dataset.tn && TIENDANUBE_URL) return; // con tienda cargada, el link sale a Tiendanube
     e.preventDefault();
     closeCart();
     const end = heroEnd();
@@ -402,7 +407,14 @@
   }
   document.querySelectorAll('input[name="pack"]').forEach((r) => r.addEventListener('change', renderPrice));
   $('#qtyMinus').addEventListener('click', () => { qty = Math.max(1, qty - 1); qtyOut.textContent = qty; });
-  $('#qtyPlus').addEventListener('click', () => { qty = Math.min(99, qty + 1); qtyOut.textContent = qty; });
+  // packs: hasta 10 por compra; para más, se coordina por WhatsApp
+  const MAX_PACKS = 10;
+  const qtyMax = () => (selectedPack() === '1' ? 99 : MAX_PACKS);
+  $('#qtyPlus').addEventListener('click', () => {
+    if (qty >= qtyMax()) { toast('¿Más de 10 packs? Escribinos y lo coordinamos con vos.'); $('#bulkNote').classList.add('flash'); setTimeout(() => $('#bulkNote').classList.remove('flash'), 1600); return; }
+    qty += 1; qtyOut.textContent = qty;
+  });
+  document.querySelectorAll('input[name="pack"]').forEach((r) => r.addEventListener('change', () => { qty = Math.min(qty, qtyMax()); qtyOut.textContent = qty; }));
   renderPrice();
 
   /* =========================================================
@@ -493,13 +505,16 @@
   $('#cartClose').addEventListener('click', closeCart);
   $('#backdrop').addEventListener('click', closeCart);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCart(); });
-  $('#checkout').addEventListener('click', () => toast('Checkout de demostración: conectá aquí tu pasarela de pago.'));
+  $('#checkout').addEventListener('click', () => {
+    if (TIENDANUBE_URL) { window.location.href = TIENDANUBE_URL; return; }
+    toast('Checkout de demostración: falta el link de la tienda (Tiendanube).');
+  });
 
   /* =========================================================
      SNAP SUAVE: al dejar de scrollear, la página se acomoda en la
      sección más cercana (nunca queda mitad y mitad). El hero no se toca.
      ========================================================= */
-  const snapSections = () => [...document.querySelectorAll('.split, .formula-sec, .history, .biz, .faq')];
+  const snapSections = () => [...document.querySelectorAll('.split, .formula-sec, .history, .biz, .faq, .contact')];
   let snapT;
   // Snap por dirección: un scroll corto hacia abajo lleva a la sección siguiente,
   // uno hacia arriba a la anterior (no hace falta "empujar" media pantalla).
@@ -562,6 +577,21 @@
   // "Comprar online" (#comprar) también cierra el menú
   document.querySelectorAll('a[href="#comprar"], .nav .wa-link').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
+  // "Si querés comprar": desplegable en compu, lista abierta en el menú del celular
+  const navDrop = $('#navDrop'), navDropBtn = $('#navDropBtn');
+  const setDrop = (on) => { navDrop.classList.toggle('open', on); navDropBtn.setAttribute('aria-expanded', on); };
+  navDropBtn.addEventListener('click', (e) => { e.stopPropagation(); setDrop(!navDrop.classList.contains('open')); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#navDrop')) setDrop(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrop(false); });
+  navDrop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrop(false)));
+
+  // links a la tienda
+  document.querySelectorAll('[data-tn]').forEach((a) => {
+    const url = a.dataset.tn === 'pdv' ? TIENDANUBE_PDV_URL : TIENDANUBE_URL;
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (a.dataset.tn === 'pdv') a.addEventListener('click', (e) => { e.preventDefault(); toast('El link a la tienda para puntos de venta está por confirmarse.'); });
+  });
+
   /* =========================================================
      LINKS INTERNOS (scroll suave a secciones fuera del hero)
      ========================================================= */
@@ -573,7 +603,6 @@
       closeCart();
       setMenu(false);
       if (a.dataset.faqTab) selectFaq(a.dataset.faqTab);
-      if (a.dataset.join) selectJoin(a.dataset.join);
       const goal = el.offsetTop;
       settledY = goal; snapUntil = performance.now() + 1600; // que el snap no lo interrumpa
       window.scrollTo({ top: goal, behavior: 'smooth' });
@@ -610,6 +639,7 @@
   const WA_MSG = {
     consumer: { text: 'Hola Reaktor, quiero hacer una consulta sobre el producto.' },
     business: { text: 'Hola Reaktor, quiero vender Reaktor en mi negocio. Provincia: , Localidad: , Tipo de negocio: ' },
+    bulk: { text: 'Hola Reaktor, quiero comprar más de 10 packs. Formato: , Cantidad de packs: , Localidad: ' },
     local: { text: 'Hola Reaktor, quiero ir a comprarla en persona. ¿Dónde la consigo? Estoy en (localidad y provincia): ' },
   };
   const waFloat = $('#waFloat');
@@ -676,18 +706,7 @@
      QUIERO SER DISTRIBUIDOR: "Soy de Argentina" / "Soy de otro país"
      Al elegir, se abre el formulario; al enviar, llega por WhatsApp.
      ========================================================= */
-  const joinTabs = { shop: $('#joinTabShop'), dist: $('#joinTabDist') };
   const joinForms = { shop: $('#joinShop'), dist: $('#joinDist') };
-  const joinPanels = { shop: $('#panelShop'), dist: $('#panelDist') };
-  function selectJoin(k) {
-    if (!joinTabs[k]) return;
-    Object.keys(joinTabs).forEach((key) => {
-      const on = key === k;
-      joinTabs[key].setAttribute('aria-selected', on);
-      joinPanels[key].hidden = !on;
-    });
-    settledY = window.scrollY; // que el snap no mueva la página al desplegar
-  }
 
   // Países de Latinoamérica con su código telefónico (se completa solo al elegir)
   const LATAM = [
@@ -706,8 +725,6 @@
     });
   });
   const dialOf = (form) => { const o = form.querySelector('select[data-latam]').selectedOptions[0]; return (o && o.dataset.dial) || ''; };
-  joinTabs.shop.addEventListener('click', () => selectJoin('shop'));
-  joinTabs.dist.addEventListener('click', () => selectJoin('dist'));
 
   function sendJoin(form, lines) {
     if (!form.reportValidity()) return;
@@ -720,11 +737,13 @@
     e.preventDefault();
     const d = new FormData(joinForms.shop);
     sendJoin(joinForms.shop, [
-      'Hola Reaktor, tengo un comercio y quiero vender Reaktor.',
+      'Hola Reaktor, tengo un punto de venta y quiero vender Reaktor.',
       `Tipo: ${d.get('tipo')}`,
       `Nombre: ${d.get('nombre')}`,
       d.get('negocio') && `Negocio: ${d.get('negocio')}`,
       `Provincia: ${d.get('provincia')} · Localidad: ${d.get('localidad')}`,
+      d.get('direccion') && `Dirección: ${d.get('direccion')}`,
+      d.get('email') && `Email: ${d.get('email')}`,
       d.get('rubro') && `Rubro: ${d.get('rubro')}`,
       `WhatsApp: +54 9 ${d.get('whatsapp')}`,
     ]);
@@ -739,6 +758,7 @@
       d.get('negocio') && `Empresa: ${d.get('negocio')}`,
       `WhatsApp: ${dialOf(joinForms.dist)} ${d.get('whatsapp')}`,
       d.get('email') && `Email: ${d.get('email')}`,
+      d.get('alcance') && `Comercios a los que llega: ${d.get('alcance')}`,
       d.get('mensaje') && `Mensaje: ${d.get('mensaje')}`,
     ]);
   });

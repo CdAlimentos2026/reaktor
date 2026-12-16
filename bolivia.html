@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reaktor Bolivia · Push your limits</title>
+  <meta name="description" content="Reaktor en Bolivia: surtido, contacto del distribuidor CAMEO y redes de Reaktor Bolivia.">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="canonical" href="https://cdalimentos2026.github.io/reaktor/bolivia.html">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=27">
+</head>
+<body class="bo-page">
+
+  <header class="nav">
+    <a href="index.html" class="logo" aria-label="Reaktor Argentina"><img src="logo-reaktor-wordmark.png?v=1" alt="Reaktor" class="logo-img"></a>
+    <div class="nav-actions">
+      <span class="bo-flag">Bolivia</span>
+      <a href="index.html" class="bo-switch">Cambiar a Argentina</a>
+    </div>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="bo-hero">
+    <div class="bo-hero-text">
+      <p class="eyebrow">Reaktor Bolivia</p>
+      <h1>Push<br>your<br>limits</h1>
+      <div class="bo-ctas">
+        <a href="#surtido" class="btn btn-yellow">Ver surtido</a>
+        <a href="#contacto-bo" class="btn btn-ghost">Contacto</a>
+      </div>
+    </div>
+    <div class="bo-hero-visual" aria-hidden="true">
+      <img src="halo-reaktor.png?v=1" alt="" class="bo-halo">
+      <img src="bottle-hd.webp" alt="" class="bo-bottle">
+    </div>
+  </section>
+
+  <!-- ADN -->
+  <section class="bo-sec" id="adn">
+    <div class="bo-inner">
+      <p class="eyebrow">Mi ADN</p>
+      <h2 class="bo-h2">¿Cuál es<br>tu cancha?</h2>
+      <p class="bo-lead">Rendir esa materia. Cerrar un turno de doce horas. Manejar toda la noche. Animarte a decirle que te gusta. No hace falta ser un superhéroe: hace falta dejar todo. <b>Reaktor</b> es para la gente real que logra cosas extraordinarias a puro esfuerzo y pasión. La energía ya la tenés adentro. Nosotros la sacamos afuera.</p>
+    </div>
+  </section>
+
+  <!-- SURTIDO -->
+  <section class="bo-sec bo-alt" id="surtido">
+    <div class="bo-inner">
+      <p class="eyebrow">Surtido en Bolivia</p>
+      <h2 class="bo-h2">Elegí tu Reaktor</h2>
+      <div class="bo-grid">
+        <article class="bo-card">
+          <div class="bo-card-img"><img src="bottle-hd.webp" alt="Botella de Reaktor Real Premium Drink" loading="lazy"></div>
+          <h3>Reaktor Real Premium Drink</h3>
+          <p>Botella de 350 ml.</p>
+        </article>
+        <article class="bo-card bo-card-tbd">
+          <div class="bo-card-img"><span>+</span></div>
+          <h3 class="tbd">Resto del surtido</h3>
+          <p class="tbd">Productos y formatos a confirmar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO CAMEO + REDES -->
+  <section class="bo-sec" id="contacto-bo">
+    <div class="bo-inner">
+      <p class="eyebrow">Contacto en Bolivia</p>
+      <h2 class="bo-h2">CAMEO</h2>
+      <div class="bo-contact">
+        <div class="contact-card"><span>Teléfono</span><b class="tbd">A confirmar</b></div>
+        <div class="contact-card"><span>Mail</span><b class="tbd">A confirmar</b></div>
+        <div class="contact-card"><span>Dirección</span><b class="tbd">A confirmar</b></div>
+      </div>
+      <p class="eyebrow bo-social-title">Seguí a Reaktor Bolivia</p>
+      <div class="bo-social">
+        <a href="#" class="bo-soc" aria-label="Instagram de Reaktor Bolivia (link a confirmar)">Instagram <em class="tbd">link a confirmar</em></a>
+        <a href="#" class="bo-soc" aria-label="Facebook de Reaktor Bolivia (link a confirmar)">Facebook <em class="tbd">link a confirmar</em></a>
+        <a href="#" class="bo-soc" aria-label="TikTok de Reaktor Bolivia (link a confirmar)">TikTok <em class="tbd">link a confirmar</em></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer bo-footer">
+    <p class="footer-tag">Push your limits</p>
+    <p class="footer-warning">Contiene cafeína. No recomendado para niños, embarazadas, mujeres en período de lactancia ni personas sensibles a la cafeína.</p>
+    <p class="footer-license">Elaborado bajo licencia de The Monarch Beverage Company, Atlanta, GA, USA.</p>
+    <div class="footer-bottom">
+      <span>© 2026 Reaktor</span>
+      <span><a href="index.html">Reaktor Argentina</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // links de redes todavía sin cargar: que no salten arriba de la página
+    document.querySelectorAll('.bo-soc[href="#"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+  </script>
+</body>
+</html>
