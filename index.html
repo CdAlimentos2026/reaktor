@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=44">
+    <link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body>
 
@@ -374,48 +374,49 @@
     </div>
   </section>
 
-  <!-- DISTRIBUIDORES: Argentina y otros países -->
-  <section class="biz biz-dist" id="distribuidores" data-audience="business">
+  <!-- DISTRIBUIDORES: Argentina y otros países. Misma lectura que puntos de venta: texto a la izquierda, formulario a la derecha. -->
+  <section class="biz biz-dist pdv" id="distribuidores" data-audience="business">
     <div class="biz-inner">
-      <div class="biz-head">
-        <p class="eyebrow">Si sos distribuidor</p>
-        <h2>Distribuí <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"></h2>
-        <p class="biz-copy">Para empresas que quieren llevar <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> a los comercios de su zona, en Argentina o en otro país de Latinoamérica. Una marca con actitud, que se toma en cerca de 30 países.</p>
-      </div>
-      <div class="join-panel">
-        <div class="biz-benefits">
-          <article><span class="num">01</span><h3>Tu zona</h3><p>Sumate como distribuidor de <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> en tu provincia, región o país.</p></article>
-          <article><span class="num">02</span><h3>Respaldo internacional</h3><p>Una marca presente en cerca de 30 países.</p></article>
-          <article><span class="num">03</span><h3>Equipo comercial</h3><p>Un contacto directo con el equipo de Reaktor para crecer en tu zona.</p></article>
-        </div>
-        <h3 class="biz-sub">Cómo funciona</h3>
-        <ol class="steps">
-          <li><span>1</span><div><b>Dejás tus datos</b><p>Elegís tu país y nos contás qué zona cubrís.</p></div></li>
-          <li><span>2</span><div><b>Te contactamos</b><p>El equipo comercial de <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> te escribe por WhatsApp.</p></div></li>
-        </ol>
-        <h3 class="biz-sub">Dejá tus datos</h3>
-        <form class="join-form" id="joinDist">
-          <div class="join-grid">
-            <label>País
-              <select name="pais" required data-latam></select>
-            </label>
-            <label>Provincia, ciudad o zona<input name="zona" required autocomplete="address-level1"></label>
-            <label>Nombre y apellido<input name="nombre" required autocomplete="name"></label>
-            <label>Empresa<input name="negocio" autocomplete="organization"></label>
-            <label>WhatsApp<span class="tel"><em data-prefix>+ ···</em><input name="whatsapp" required type="tel" inputmode="numeric" placeholder="Número sin código de país"></span></label>
-            <label>Email<input name="email" type="email" autocomplete="email"></label>
-            <label>¿A cuántos comercios llegás?
-              <select name="alcance">
-                <option value="">Elegí una opción</option>
-                <option>Menos de 50</option><option>De 50 a 200</option><option>De 200 a 500</option><option>Más de 500</option>
-              </select>
-            </label>
-            <label class="join-wide">Contanos sobre tu distribuidora<textarea name="mensaje" rows="3" placeholder="Qué zona cubrís, a cuántos comercios llegás, qué otras marcas distribuís"></textarea></label>
+      <div class="pdv-layout">
+        <div class="pdv-col">
+          <div class="pdv-head">
+            <p class="eyebrow">Si sos distribuidor</p>
+            <h2>Distribuí <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"></h2>
+            <p class="biz-copy">Para empresas que quieren llevar <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> a los comercios de su zona, en Argentina o en otro país de Latinoamérica. Una marca con actitud, que se toma en cerca de 30 países.</p>
           </div>
-          <button class="add-btn" type="submit">Enviar mis datos</button>
-          <p class="join-note">Te contactamos por WhatsApp a la brevedad.</p>
-        </form>
-        <p class="biz-contact">¿Preferís hablar directo? <span class="tbd">Tel. a confirmar</span> · <span class="tbd">Mail a confirmar</span></p>
+          <ul class="dist-points">
+            <li><span class="num">01</span><div><b>Respaldo internacional</b><p>Una marca presente en cerca de 30 países.</p></div></li>
+            <li><span class="num">02</span><div><b>Equipo comercial</b><p>Un contacto directo con el equipo de <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> para crecer en tu zona.</p></div></li>
+          </ul>
+        </div>
+        <details class="pdv-col pdv-form" open>
+          <summary class="biz-sub">Dejá tus datos</summary>
+          <ol class="pdv-steps">
+            <li><span><b>Completás el formulario.</b> Elegís tu país y nos contás qué zona cubrís.</span></li>
+            <li><span><b>Te contactamos.</b> El equipo comercial te escribe por WhatsApp.</span></li>
+          </ol>
+          <form class="join-form" id="joinDist">
+            <div class="join-grid">
+              <label>País
+                <select name="pais" required data-latam></select>
+              </label>
+              <label>Provincia, ciudad o zona<input name="zona" required autocomplete="address-level1"></label>
+              <label>Nombre y apellido<input name="nombre" required autocomplete="name"></label>
+              <label>Empresa<input name="negocio" autocomplete="organization"></label>
+              <label>WhatsApp<span class="tel"><em data-prefix>+ ···</em><input name="whatsapp" required type="tel" inputmode="numeric" placeholder="Número sin código de país"></span></label>
+              <label>Email<input name="email" type="email" autocomplete="email"></label>
+              <label>¿A cuántos comercios llegás?
+                <select name="alcance">
+                  <option value="">Elegí una opción</option>
+                  <option>Menos de 50</option><option>De 50 a 200</option><option>De 200 a 500</option><option>Más de 500</option>
+                </select>
+              </label>
+              <label class="join-wide">Contanos sobre tu distribuidora<textarea name="mensaje" rows="2" placeholder="Qué zona cubrís, a cuántos comercios llegás, qué otras marcas distribuís"></textarea></label>
+            </div>
+            <button class="add-btn" type="submit">Enviar mis datos</button>
+            <p class="join-note">Te contactamos por WhatsApp a la brevedad.</p>
+          </form>
+        </details>
       </div>
     </div>
   </section>

@@ -1398,3 +1398,11 @@ a.contact-card:hover { transform: translateY(-2px); }
 .pdv .pdv-head .biz-copy { max-width: 440px; text-wrap: balance; font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
 .pdv-dist { display: inline-block; font-size: 14px; font-weight: 700; color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1000px) { .pdv .pdv-head h2 { margin-bottom: 20px; } .pdv .pdv-head .biz-copy { margin-bottom: 14px; } }
+/* distribuidores: puntos fuertes en la columna de texto */
+.dist-points { list-style: none; display: grid; gap: 18px; margin: 0; padding: 22px 0 0; border-top: 1px solid rgba(255,255,255,.12); max-width: 460px; }
+.dist-points li { display: flex; gap: 16px; align-items: flex-start; }
+.dist-points .num { font-family: var(--display); font-size: 34px; line-height: 1; color: var(--yellow); flex: none; width: 44px; }
+.dist-points b { display: block; font-size: 16px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; }
+.dist-points p { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.78); }
+.biz-dist.pdv .pdv-form .join-form textarea { min-height: 64px; }
+@media (max-width: 820px) { .pdv-form .join-form label:has(select[name=alcance]) { grid-column: 1 / -1; } }
