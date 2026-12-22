@@ -1393,3 +1393,8 @@ a.contact-card:hover { transform: translateY(-2px); }
 .pdv .pdv-pay { margin: 0; padding: 0; border: 0; font-size: 14px; }
 .pdv-form { border: 2px solid var(--yellow); }
 @media (min-width: 1001px) { .pdv-layout { align-items: center; } }
+/* puntos de venta: encabezado con más aire y bloque de texto parejo */
+.pdv .pdv-head h2 { margin-bottom: 32px; }
+.pdv .pdv-head .biz-copy { max-width: 440px; text-wrap: balance; font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+.pdv-dist { display: inline-block; font-size: 14px; font-weight: 700; color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) { .pdv .pdv-head h2 { margin-bottom: 20px; } .pdv .pdv-head .biz-copy { margin-bottom: 14px; } }

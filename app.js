@@ -540,11 +540,11 @@
   let snapT;
   // Snap por dirección: un scroll corto hacia abajo lleva a la sección siguiente,
   // uno hacia arriba a la anterior (no hace falta "empujar" media pantalla).
-  let settledY = window.scrollY, snapUntil = 0;
+  let settledY = window.scrollY, snapUntil = 0, navigating = false;
   function softSnap() {
     // mientras se está deslizando hacia una sección, no re-evaluar (evita idas y vueltas)
     if (performance.now() < snapUntil && Math.abs(window.scrollY - settledY) > 3) return;
-    if (playing || document.body.classList.contains('cart-open') || document.body.classList.contains('modal-open')) return;
+    if (navigating || playing || document.body.classList.contains('cart-open') || document.body.classList.contains('modal-open')) return;
     const y = window.scrollY, vh = window.innerHeight, end = heroEnd();
     if (y < end + 2) { settledY = y; return; } // zona del hero: la maneja la reproducción
     const maxY = document.documentElement.scrollHeight - vh;
@@ -617,6 +617,25 @@
   /* =========================================================
      LINKS INTERNOS (scroll suave a secciones fuera del hero)
      ========================================================= */
+  // Va a una sección y, si la página cambió de alto mientras bajaba (animación del inicio,
+  // imágenes que cargan), corrige hasta quedar justo al comienzo de esa sección.
+  function goToSection(el) {
+    navigating = true;
+    const t0 = performance.now();
+    window.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
+    // mientras baja la página puede cambiar de alto: se re-apunta hasta quedar quieta en la sección
+    let stable = 0;
+    const check = () => {
+      const off = Math.abs(window.scrollY - el.offsetTop);
+      if (off > 3 && performance.now() - t0 > 700) window.scrollTo({ top: el.offsetTop, behavior: 'instant' });
+      stable = off <= 3 ? stable + 1 : 0;
+      if ((stable >= 4 && performance.now() - t0 > 1200) || performance.now() - t0 > 4000) {
+        navigating = false; settledY = window.scrollY; snapUntil = performance.now() + 300; return;
+      }
+      setTimeout(check, 150);
+    };
+    setTimeout(check, 150);
+  }
   document.querySelectorAll('a[href^="#"]:not([href="#comprar"]):not([href="#"])').forEach((a) => {
     a.addEventListener('click', (e) => {
       const el = document.querySelector(a.getAttribute('href'));
@@ -625,9 +644,7 @@
       closeCart();
       setMenu(false);
       if (a.dataset.faqTab) selectFaq(a.dataset.faqTab);
-      const goal = el.offsetTop;
-      settledY = goal; snapUntil = performance.now() + 1600; // que el snap no lo interrumpa
-      window.scrollTo({ top: goal, behavior: 'smooth' });
+      goToSection(el);
     });
   });
 
