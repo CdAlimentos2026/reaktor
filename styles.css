@@ -1371,3 +1371,17 @@ a.contact-card:hover { transform: translateY(-2px); }
 .pdv-secure b { color: var(--yellow); }
 .pdv-form .join-form { padding: 0; border: 0; background: none; box-shadow: none; }
 .pdv-col > .biz-contact { margin: 0; font-size: 13px; }
+/* puntos de venta: lectura en Z — título y pasos a la izquierda, formulario a la derecha */
+.pdv .pdv-head { display: block; }
+.pdv .pdv-head .eyebrow { margin-bottom: 10px; }
+.pdv .pdv-head h2 { font-size: clamp(44px, 5vw, 76px); margin-bottom: 14px; }
+.pdv .pdv-head .biz-copy { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 520px; }
+.pdv-layout { gap: clamp(22px, 3.5vw, 48px); }
+@media (min-width: 1001px) { .pdv-col:first-child { gap: 26px; } }
+@media (max-width: 560px) {
+  .pdv .how-box .steps { grid-template-columns: 1fr; gap: 12px; }
+  .pdv .how-box .steps li { flex-direction: row; align-items: center; gap: 12px; }
+  .pdv .how-box .steps li > span { width: 34px; height: 34px; font-size: 18px; flex: none; }
+  .pdv .how-box .steps b { font-size: 15px; }
+  .pdv .how-box .steps p { font-size: 13px; }
+}
