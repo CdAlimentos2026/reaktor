@@ -487,6 +487,28 @@
     toastT = setTimeout(() => toastEl.classList.remove('show'), 2400);
   }
 
+
+  // Puntos de venta: pedido por pack (después va a la tienda de Tiendanube para puntos de venta)
+  let pQty = 1;
+  const pQtyOut = $('#pQty');
+  if (pQtyOut) {
+    $('#pQtyMinus').addEventListener('click', () => { pQty = Math.max(1, pQty - 1); pQtyOut.textContent = pQty; });
+    $('#pQtyPlus').addEventListener('click', () => { pQty = Math.min(99, pQty + 1); pQtyOut.textContent = pQty; });
+    $('#pdvAddBtn').addEventListener('click', () => {
+      if (TIENDANUBE_PDV_URL) { window.open(TIENDANUBE_PDV_URL, '_blank', 'noopener'); return; }
+      const p = document.querySelector('input[name="ppack"]:checked').value;
+      const f = document.querySelector('input[name="pfmt"]:checked').value;
+      const k = `${p}@${f}`;
+      cart[k] = (cart[k] || 0) + pQty;
+      renderCart();
+      const btn = $('#cartOpen');
+      btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
+      toast(`Agregaste ${pQty} × ${PACKS[p].label} ${f} al carrito`);
+      pQty = 1; pQtyOut.textContent = pQty;
+      setTimeout(openCart, 450);
+    });
+  }
+
   $('#addBtn').addEventListener('click', () => {
     const p = selectedPack();
     const k = `${p}@${selectedFmt()}`;

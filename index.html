@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=28">
+    <link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
 
@@ -317,39 +317,33 @@
     </div>
   </section>
 
-  <!-- PUNTOS DE VENTA: compran para revender en su local (Argentina) -->
-  <section class="biz" id="puntos-de-venta" data-audience="business">
+  <!-- PUNTOS DE VENTA: compran para revender en su local (Argentina). Todo en una pantalla. -->
+  <section class="biz pdv" id="puntos-de-venta" data-audience="business">
     <div class="biz-inner">
-      <div class="biz-head">
-        <p class="eyebrow">Si sos un punto de venta</p>
-        <h2>Vendé <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"></h2>
+      <div class="pdv-head">
+        <div>
+          <p class="eyebrow">Si sos un punto de venta</p>
+          <h2>Vendé <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"></h2>
+        </div>
         <p class="biz-copy">Kioscos, almacenes, micromercados, gimnasios, bares y cafeterías de Argentina. Tus clientes dejan todo en su cancha: dales la energía. <a href="#distribuidores">¿Estás en otro país? Escribinos como distribuidor.</a></p>
-        <div class="biz-ctas">
-          <a href="#" class="btn btn-yellow" data-tn="pdv">Comprar en la tienda</a>
-          <span class="tbd biz-tn-note">Link a la tienda a confirmar</span>
-        </div>
       </div>
-      <div class="join-panel">
-        <div class="biz-benefits">
-          <article><span class="num">01</span><h3>Precio mayorista</h3><p>Lista de precios exclusiva para comercios.</p></article>
-          <article><span class="num">02</span><h3>Pedí desde el celular</h3><p>Hacé tu pedido en minutos, cuando quieras, y repetilo con un clic.</p></article>
-          <article><span class="num">03</span><h3>Entrega en tu local</h3><p>Recibí el pedido en tu comercio dentro de las zonas habilitadas.</p></article>
+      <ul class="pdv-chips">
+        <li>Precio mayorista</li><li>Pedí desde el celular</li><li>Entrega en tu local</li>
+      </ul>
+      <div class="pdv-layout">
+        <div class="pdv-col">
+          <div class="how-box">
+            <h3 class="biz-sub">Cómo funciona</h3>
+            <ol class="steps">
+              <li><span>1</span><div><b>Completás el formulario</b><p>Con los datos de tu comercio.</p></div></li>
+              <li><span>2</span><div><b>Te contactamos</b><p>Por WhatsApp, con el catálogo y los precios para tiendas.</p></div></li>
+              <li><span>3</span><div><b>Hacés tu primer pedido</b><p>A precio mayorista.</p></div></li>
+            </ol>
+            <p class="pdv-pay"><b>Medios de pago:</b> <span class="tbd">contra entrega · QR · transferencia (a confirmar)</span></p>
+          </div>
         </div>
-
-        <h3 class="biz-sub">Cómo funciona</h3>
-        <ol class="steps">
-          <li><span>1</span><div><b>Dejás tus datos</b><p>Completás el formulario de abajo y te contactamos por WhatsApp.</p></div></li>
-          <li><span>2</span><div><b>Pedís</b><p>Accedés a precios mayoristas y hacés tu primer pedido.</p></div></li>
-        </ol>
-        <h3 class="biz-sub">Condiciones</h3>
-        <dl class="conds">
-          <div><dt>Pedido mínimo</dt><dd class="tbd">A definir</dd></div>
-          <div><dt>Zonas de entrega</dt><dd class="tbd">A definir</dd></div>
-          <div><dt>Medios de pago</dt><dd class="tbd">Contra entrega · QR · Transferencia (a confirmar)</dd></div>
-          <div><dt>Facturación</dt><dd class="tbd">A definir</dd></div>
-        </dl>
-
-        <h3 class="biz-sub">Dejá tus datos</h3>
+        <details class="pdv-col pdv-form" id="pdvForm" open>
+          <summary class="biz-sub">Dejá tus datos y recibí el catálogo para tiendas</summary>
         <form class="join-form" id="joinShop">
           <div class="join-grid">
             <div class="seg join-seg" role="radiogroup" aria-label="Tipo de cliente">
@@ -381,9 +375,10 @@
             </label>
           </div>
           <button class="add-btn" type="submit">Enviar mis datos</button>
-          <p class="join-note">Te contactamos por WhatsApp para darte precios y condiciones.</p>
+          <p class="join-note">Te respondemos por WhatsApp con el catálogo y los precios para tiendas.</p>
         </form>
-        <p class="biz-contact">¿Preferís hablar directo? <span class="tbd">Tel. a confirmar</span> · <span class="tbd">Mail a confirmar</span></p>
+          <p class="biz-contact">¿Preferís hablar directo? <span class="tbd">Tel. a confirmar</span> · <span class="tbd">Mail a confirmar</span></p>
+        </details>
       </div>
     </div>
   </section>
@@ -546,6 +541,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=32"></script>
+  <script src="app.js?v=35"></script>
 </body>
 </html>
