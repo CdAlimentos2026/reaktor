@@ -1260,3 +1260,13 @@ a.contact-card:hover { transform: translateY(-2px); }
 @media (max-width: 420px) { .bo-flag { display: none; } .bo-switch { padding: 0 14px; font-size: 11px; } }
 @media (max-width: 1000px) { body.menu-open .nav-links { align-items: stretch; text-align: left; } }
 @media (max-width: 820px) { .contact { padding-top: 104px; } }
+
+/* aviso "más de 10 packs": bien visible, debajo del botón de compra */
+.bulk-note {
+  margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(246,213,2,.12); border: 1px solid rgba(246,213,2,.6);
+  font-size: 14px; font-weight: 600; line-height: 1.35; color: #fff;
+}
+.bulk-note a { color: var(--yellow); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.bulk-note.flash { background: rgba(246,213,2,.3); }
+.bulk-note + .ship { margin-top: 8px; }
