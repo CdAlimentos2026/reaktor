@@ -1385,3 +1385,11 @@ a.contact-card:hover { transform: translateY(-2px); }
   .pdv .how-box .steps b { font-size: 15px; }
   .pdv .how-box .steps p { font-size: 13px; }
 }
+/* puntos de venta: pasos numerados arriba del formulario (sin recuadro aparte) */
+.pdv-steps { list-style: none; counter-reset: st; display: grid; gap: 8px; margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.pdv-steps li { counter-increment: st; display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; line-height: 1.4; color: rgba(255,255,255,.85); }
+.pdv-steps li::before { content: counter(st); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 13px; display: grid; place-items: center; transform: translateY(5px); }
+.pdv-steps b { color: #fff; }
+.pdv .pdv-pay { margin: 0; padding: 0; border: 0; font-size: 14px; }
+.pdv-form { border: 2px solid var(--yellow); }
+@media (min-width: 1001px) { .pdv-layout { align-items: center; } }
