@@ -1367,3 +1367,7 @@ a.contact-card:hover { transform: translateY(-2px); }
   .pdv-form .join-form input:not([type=radio]), .pdv-form .join-form select { height: 42px; font-size: 14px; padding-left: 10px; padding-right: 8px; min-width: 0; width: 100%; }
   .pdv-form .join-form label:has(.tel), .pdv-form .join-form label:has(input[type=email]) { grid-column: 1 / -1; }
 }
+.pdv-secure { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: rgba(246,213,2,.1); border: 1px solid rgba(246,213,2,.55); font-size: 14px; line-height: 1.45; }
+.pdv-secure b { color: var(--yellow); }
+.pdv-form .join-form { padding: 0; border: 0; background: none; box-shadow: none; }
+.pdv-col > .biz-contact { margin: 0; font-size: 13px; }

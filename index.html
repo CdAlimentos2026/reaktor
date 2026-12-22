@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=36">
+    <link rel="stylesheet" href="styles.css?v=38">
 </head>
 <body>
 
@@ -335,15 +335,17 @@
           <div class="how-box">
             <h3 class="biz-sub">Cómo funciona</h3>
             <ol class="steps">
-              <li><span>1</span><div><b>Completás el formulario</b><p>Con los datos de tu comercio.</p></div></li>
-              <li><span>2</span><div><b>Te contactamos</b><p>Por WhatsApp, con el catálogo y los precios para tiendas.</p></div></li>
-              <li><span>3</span><div><b>Hacés tu primer pedido</b><p>A precio mayorista.</p></div></li>
+              <li><span>1</span><div><b>Completás el formulario</b><p>Con los datos de tu comercio, por seguridad.</p></div></li>
+              <li><span>2</span><div><b>Te llevamos a la tienda</b><p>Con los precios mayoristas para comercios.</p></div></li>
+              <li><span>3</span><div><b>Hacés tu pedido</b><p>Elegís los packs y comprás.</p></div></li>
             </ol>
             <p class="pdv-pay"><b>Medios de pago:</b> <span class="tbd">contra entrega · QR · transferencia (a confirmar)</span></p>
           </div>
+          <p class="biz-contact">¿Preferís hablar directo? <span class="tbd">Tel. a confirmar</span> · <span class="tbd">Mail a confirmar</span></p>
         </div>
         <details class="pdv-col pdv-form" id="pdvForm" open>
-          <summary class="biz-sub">Dejá tus datos y recibí el catálogo para tiendas</summary>
+          <summary class="biz-sub">Completá tus datos</summary>
+          <p class="pdv-secure"><b>🔒 Por seguridad</b>, te pedimos que completes este formulario antes de comprar. Cuando lo envíes, te llevamos a la página de compra con los <b>precios mayoristas</b>.</p>
         <form class="join-form" id="joinShop">
           <div class="join-grid">
             <div class="seg join-seg" role="radiogroup" aria-label="Tipo de cliente">
@@ -374,10 +376,9 @@
               <span class="tel"><em>+54 9</em><input name="whatsapp" required type="tel" inputmode="numeric" pattern="[0-9 ]{10,13}" placeholder="387 1234567" title="Código de área sin 0 y número sin 15"></span>
             </label>
           </div>
-          <button class="add-btn" type="submit">Enviar mis datos</button>
-          <p class="join-note">Te respondemos por WhatsApp con el catálogo y los precios para tiendas.</p>
+          <button class="add-btn" type="submit">Enviar e ir a comprar</button>
+          <p class="join-note">Los precios mayoristas son exclusivos para comercios.</p>
         </form>
-          <p class="biz-contact">¿Preferís hablar directo? <span class="tbd">Tel. a confirmar</span> · <span class="tbd">Mail a confirmar</span></p>
         </details>
       </div>
     </div>
@@ -541,6 +542,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=35"></script>
+  <script src="app.js?v=36"></script>
 </body>
 </html>

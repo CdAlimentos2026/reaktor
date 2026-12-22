@@ -748,11 +748,13 @@
   });
   const dialOf = (form) => { const o = form.querySelector('select[data-latam]').selectedOptions[0]; return (o && o.dataset.dial) || ''; };
 
-  function sendJoin(form, lines) {
+  function sendJoin(form, lines, next) {
     if (!form.reportValidity()) return;
     const txt = lines.filter(Boolean).join(String.fromCharCode(10));
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
     form.reset();
+    // puntos de venta: después del formulario, a la tienda con precios mayoristas
+    if (next) { toast('¡Gracias! Te llevamos a la tienda mayorista…'); setTimeout(() => { location.href = next; }, 900); return; }
     toast('¡Gracias! Te contactamos a la brevedad.');
   }
   joinForms.shop.addEventListener('submit', (e) => {
@@ -768,7 +770,7 @@
       d.get('email') && `Email: ${d.get('email')}`,
       d.get('rubro') && `Rubro: ${d.get('rubro')}`,
       `WhatsApp: +54 9 ${d.get('whatsapp')}`,
-    ]);
+    ], TIENDANUBE_PDV_URL);
   });
   joinForms.dist.addEventListener('submit', (e) => {
     e.preventDefault();
