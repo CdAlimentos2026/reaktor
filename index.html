@@ -97,7 +97,7 @@
   </section>
 
   <!-- COMPRA -->
-  <section class="buy-sec" id="comprar">
+  <section class="buy-sec" id="comprar" data-audience="buy">
     <div class="stage-shade"></div>
       <div class="reveal active">
 
@@ -342,7 +342,7 @@
   </section>
 
   <!-- DISTRIBUIDORES: Argentina y otros países. Misma lectura que puntos de venta: texto a la izquierda, formulario a la derecha. -->
-  <section class="biz biz-dist pdv" id="distribuidores" data-audience="business">
+  <section class="biz biz-dist pdv" id="distribuidores" data-audience="dist">
     <div class="biz-inner">
       <div class="pdv-layout">
         <div class="pdv-col">
@@ -389,7 +389,7 @@
   </section>
 
   <!-- PREGUNTAS FRECUENTES -->
-  <section class="faq" id="faq" data-audience="consumer">
+  <section class="faq" id="faq" data-audience="faq">
     <div class="faq-inner">
       <p class="eyebrow">Preguntas frecuentes</p>
       <h2>¿Dudas?</h2>
@@ -397,7 +397,7 @@
         <button role="tab" id="tabConsumer" aria-controls="faqConsumer" aria-selected="true">Consumidor</button>
         <button role="tab" id="tabBusiness" aria-controls="faqBusiness" aria-selected="false" tabindex="-1">Negocios</button>
       </div>
-      <div class="faq-panel" id="faqConsumer" role="tabpanel" aria-labelledby="tabConsumer" data-audience="consumer">
+      <div class="faq-panel" id="faqConsumer" role="tabpanel" aria-labelledby="tabConsumer" data-audience="faq">
         <details><summary>¿Qué contiene <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor">?</summary><p>Cafeína, inositol, taurina y vitaminas C, B3, B5, B6 y B12.</p></details>
         <details><summary>¿Cuánta cafeína tiene?</summary><p class="tbd">Completar con el dato del rótulo (mg de cafeína por porción y por envase).</p></details>
         <details><summary>¿En qué formatos viene?</summary><p><img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> Original viene en botella de 1,5 L (pack x6) y de 500 ml (pack x8).</p></details>
@@ -417,14 +417,14 @@
   </section>
 
   <!-- CONTACTO -->
-  <section class="contact" id="contacto" data-audience="consumer">
+  <section class="contact" id="contacto" data-audience="contact">
     <div class="contact-inner">
       <p class="eyebrow">Contacto</p>
       <h2>Hablemos</h2>
       <div class="contact-grid">
         <div class="contact-card"><span>Teléfono</span><b class="tbd">A confirmar</b></div>
         <div class="contact-card"><span>Mail</span><b class="tbd">A confirmar</b></div>
-        <a class="contact-card wa-link" href="#" data-wa="consumer"><span>WhatsApp</span><b>Escribinos</b></a>
+        <a class="contact-card wa-link" href="#" data-wa="contact"><span>WhatsApp</span><b>Escribinos</b></a>
         <a class="contact-card" href="https://www.instagram.com/reaktorargentina/" target="_blank" rel="noopener"><span>Instagram</span><b>@reaktorargentina</b></a>
       </div>
     </div>
@@ -501,6 +501,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=40"></script>
+  <script src="app.js?v=41"></script>
 </body>
 </html>

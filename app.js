@@ -323,8 +323,9 @@
       tabs[k].tabIndex = on ? 0 : -1;
       panels[k].hidden = !on;
     });
-    $('#faq').dataset.audience = key;
-    if (typeof setAudience === 'function' && waFloat) setAudience(key);
+    const aud = key === 'consumer' ? 'faq' : 'business';
+    $('#faq').dataset.audience = aud;
+    if (typeof setAudience === 'function' && waFloat) setAudience(aud);
   }
   tabs.consumer.addEventListener('click', () => selectFaq('consumer'));
   tabs.business.addEventListener('click', () => selectFaq('business'));
@@ -337,16 +338,21 @@
   /* =========================================================
      WHATSAPP: mensaje distinto según la sección que estás viendo
      ========================================================= */
-  const WA_NUMBER = '549XXXXXXXXXX'; // completar: 54 9 + código de área sin 0 + número sin 15 (ej. 5493871234567)
+  const WA_NUMBER = '5491138252718'; // +54 9 11 3825-2718: todos los botones y formularios llegan acá
+  // mensaje prearmado según el botón o la sección desde donde escriben
   const WA_MSG = {
-    consumer: { text: 'Hola Reaktor, quiero hacer una consulta sobre el producto.' },
-    business: { text: 'Hola Reaktor, quiero vender Reaktor en mi negocio. Provincia: , Localidad: , Tipo de negocio: ' },
-    bulk: { text: 'Hola Reaktor, quiero comprar más de 10 packs. Formato: , Cantidad de packs: , Localidad: ' },
+    consumer: { text: 'Hola Reaktor, quiero hacer una consulta sobre Reaktor Original.' },
+    buy: { text: 'Hola Reaktor, quiero comprar Reaktor Original. Formato (1,5 L x6 o 500 ml x8): , Cantidad de packs: , Localidad: ' },
+    bulk: { text: 'Hola Reaktor, quiero comprar más de 10 packs. Formato (1,5 L x6 o 500 ml x8): , Cantidad de packs: , Localidad: ' },
     local: { text: 'Hola Reaktor, quiero ir a comprarla en persona. ¿Dónde la consigo? Estoy en (localidad y provincia): ' },
+    business: { text: 'Hola Reaktor, tengo un punto de venta y quiero vender Reaktor. Provincia: , Localidad: , Tipo de negocio: ' },
+    dist: { text: 'Hola Reaktor, quiero ser distribuidor. País: , Zona que cubro: , Empresa: ' },
+    faq: { text: 'Hola Reaktor, tengo una pregunta que no encontré en las preguntas frecuentes: ' },
+    contact: { text: 'Hola Reaktor, les escribo desde la página web. Mi consulta es: ' },
   };
   const waFloat = $('#waFloat');
   const waBubble = $('#waBubble');
-  const waUrl = (k) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MSG[k].text)}`;
+  const waUrl = (k) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent((WA_MSG[k] || WA_MSG.consumer).text)}`;
   function setAudience(k) {
     waFloat.href = waUrl(k);
     waFloat.dataset.audience = k;
