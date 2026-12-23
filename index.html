@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reaktor Energy Drink · Push your limits · Argentina</title>
-  <meta name="description" content="Reaktor Original 1,5 L: la energía de la gente real que deja todo en la cancha. Cafeína, inositol, taurina y vitaminas C, B3, B5, B6 y B12. Comprala online o en un local de Argentina.">
+  <meta name="description" content="Reaktor Original en 1,5 L y 500 ml: la energía de la gente real que deja todo en la cancha. Cafeína, inositol, taurina y vitaminas C, B3, B5, B6 y B12. Comprala online o en un local de Argentina.">
   <meta name="theme-color" content="#0d0d0d">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
@@ -35,9 +35,9 @@
         "brand": { "@id": "#brand" },
         "category": "Bebida energizante",
         "image": "bottle-hd.webp",
-        "description": "Bebida energizante con cafeína, inositol, taurina y vitaminas C, B3, B5, B6 y B12. Formato de 1,5 L.",
+        "description": "Bebida energizante con cafeína, inositol, taurina y vitaminas C, B3, B5, B6 y B12. Formatos de 1,5 L y 500 ml.",
         "additionalProperty": [
-          { "@type": "PropertyValue", "name": "Formatos", "value": "1,5 L" },
+          { "@type": "PropertyValue", "name": "Formatos", "value": "1,5 L · 500 ml" },
           { "@type": "PropertyValue", "name": "Vitaminas", "value": "C, B3, B5, B6, B12" },
           { "@type": "PropertyValue", "name": "Activos", "value": "Cafeína, inositol, taurina" }
         ]
@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=48">
+    <link rel="stylesheet" href="styles.css?v=49">
 </head>
 <body>
 
@@ -112,15 +112,8 @@
 
           <fieldset class="packs formats">
             <legend>Formato</legend>
-            <label><input type="radio" name="fmt" value="1,5 L" checked><span><b>1,5 L</b><em>Botella</em></span></label>
-            <label><input type="radio" name="fmt" value="Formato 2"><span><b>—</b><em class="tbd">a confirmar</em></span></label>
-          </fieldset>
-
-          <fieldset class="packs">
-            <legend>Presentación</legend>
-            <label><input type="radio" name="pack" value="1" checked><span><b>x1</b><em>1 unidad</em></span></label>
-            <label><input type="radio" name="pack" value="6"><span><b>x6</b><em>6 unidades</em></span></label>
-            <label><input type="radio" name="pack" value="12"><span><b>x12</b><em>12 unidades</em></span></label>
+            <label><input type="radio" name="fmt" value="1,5 L" data-pack="6" checked><span><b>1,5 L</b><em>Pack x6 botellas</em></span></label>
+            <label><input type="radio" name="fmt" value="500 ml" data-pack="8"><span><b>500 ml</b><em>Pack x8 botellas</em></span></label>
           </fieldset>
 
           <div class="add-row">
@@ -132,10 +125,10 @@
             <button class="add-btn" id="addBtn" type="button">Agregar al carrito</button>
           </div>
           <p class="bulk-note" id="bulkNote">¿Querés más de 10 packs? <a href="#" class="wa-link" data-wa="bulk">Escribinos</a> y lo coordinamos con vos.</p>
-          <p class="ship">Envío a domicilio · Retiro en tienda</p>
+          <p class="ship">Envíos a todo el país (Andreani · Envío Nube) · Retiro en Corrientes 953, Salta</p>
 
           <dl class="specs" id="ficha-mini">
-            <div><dt>Formatos</dt><dd>1,5 L · <span class="tbd">a confirmar</span></dd></div>
+            <div><dt>Formatos</dt><dd>1,5 L · 500 ml</dd></div>
             <div><dt>Vitaminas</dt><dd>C · B3 · B5 · B6 · B12</dd></div>
             <div><dt>Activos</dt><dd>Cafeína · Inositol · Taurina</dd></div>
           </dl>
@@ -170,11 +163,11 @@
           <div class="ver-body">
             <span class="ver-badge">Disponible</span>
             <h3 class="ver-name"><img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> Original</h3>
-            <p>La que empezó todo: cafeína, inositol, taurina y vitaminas C, B3, B5, B6 y B12. De día o de noche, para cuando no hay excusas. Y en 1,5 L: rinde más y alcanza para compartir con tu equipo.</p>
+            <p>La que empezó todo: cafeína, inositol, taurina y vitaminas C, B3, B5, B6 y B12. De día o de noche, para cuando no hay excusas. En 500 ml para llevar encima, o en 1,5 L para compartir con tu equipo.</p>
             <div class="ver-formats">
               <span>Formatos</span>
-              <b>1,5 L</b>
-              <b class="tbd">Formato a confirmar</b>
+              <b>1,5 L · pack x6</b>
+              <b>500 ml · pack x8</b>
             </div>
             <div class="ver-ctas">
               <a href="#comprar" class="btn btn-yellow">Comprar online</a>
@@ -407,9 +400,9 @@
       <div class="faq-panel" id="faqConsumer" role="tabpanel" aria-labelledby="tabConsumer" data-audience="consumer">
         <details><summary>¿Qué contiene <img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor">?</summary><p>Cafeína, inositol, taurina y vitaminas C, B3, B5, B6 y B12.</p></details>
         <details><summary>¿Cuánta cafeína tiene?</summary><p class="tbd">Completar con el dato del rótulo (mg de cafeína por porción y por envase).</p></details>
-        <details><summary>¿En qué formatos viene?</summary><p><img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> Original viene en botella de 1,5 L. <span class="tbd">Segundo formato a confirmar.</span></p></details>
+        <details><summary>¿En qué formatos viene?</summary><p><img class="rk" src="logo-reaktor-wordmark.png?v=1" alt="Reaktor"> Original viene en botella de 1,5 L (pack x6) y de 500 ml (pack x8).</p></details>
         <details><summary>¿Quiénes no deberían tomarla?</summary><p>No se recomienda para niños, embarazadas, mujeres en período de lactancia ni personas sensibles a la cafeína.</p></details>
-        <details><summary>¿Hacen envíos?</summary><p>Sí: envío a domicilio en las provincias del norte habilitadas y retiro en tienda. <span class="tbd">Localidades a confirmar.</span></p></details>
+        <details><summary>¿Hacen envíos?</summary><p>Sí, a todo el país con Andreani y Envío Nube. También podés retirar sin cargo en Corrientes 953, Salta Capital. Si tu compra supera un pack de envío, escribinos y lo coordinamos.</p></details>
         <details><summary>¿Dónde la consigo si no compro online?</summary><p>Tocá <a href="#" class="wa-link" data-wa="local">Quiero ir físicamente a comprarla</a>, decinos dónde estás y te pasamos por WhatsApp el local más cercano.</p></details>
       </div>
       <div class="faq-panel" id="faqBusiness" role="tabpanel" aria-labelledby="tabBusiness" data-audience="business" hidden>
@@ -417,7 +410,7 @@
         <details><summary>¿Cuánto tardan en contactarme?</summary><p class="tbd">Plazo a definir por el equipo comercial.</p></details>
         <details><summary>¿Cuál es el pedido mínimo?</summary><p class="tbd">A definir (por cantidad de cajas o monto).</p></details>
         <details><summary>¿Cómo pago mis pedidos?</summary><p class="tbd">Contra entrega, QR o transferencia (a confirmar).</p></details>
-        <details><summary>¿Entregan en mi zona?</summary><p>Escribinos por WhatsApp con tu provincia y localidad y te confirmamos cobertura. <span class="tbd">Zonas a definir.</span></p></details>
+        <details><summary>¿Entregan en mi zona?</summary><p>Enviamos a todo el país con Andreani y Envío Nube, y también se puede retirar en Corrientes 953, Salta Capital. Para pedidos grandes, escribinos por WhatsApp con tu provincia y localidad y coordinamos la entrega.</p></details>
         <details><summary>¿Emiten factura?</summary><p class="tbd">A definir.</p></details>
       </div>
     </div>
@@ -468,9 +461,10 @@
       </div>
       <div>
         <h4>Empresa</h4>
-        <p class="tbd">Razón social</p>
-        <p class="tbd">CUIT</p>
-        <p class="tbd">Dirección</p>
+        <p>Salvador Marinaro e Hijo S.R.L.</p>
+        <p>Av. Jujuy 945, Salta</p>
+        <p>RNE 17-006-11 · RNPA 17-004080</p>
+        <p class="tbd">CUIT a confirmar</p>
       </div>
     </div>
     <p class="footer-warning">Contiene cafeína. No recomendado para niños, embarazadas, mujeres en período de lactancia ni personas sensibles a la cafeína.</p>
@@ -507,6 +501,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=39"></script>
+  <script src="app.js?v=40"></script>
 </body>
 </html>

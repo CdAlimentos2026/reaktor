@@ -6,11 +6,10 @@
      ========================================================= */
   const UNIT_PRICE = null;   // precio por unidad: completar cuando esté definido (ej. 15)
   const CURRENCY = '$';
-  const FREE_SHIP = 150;
+  const FREE_SHIP = null;    // monto mínimo para envío gratis (en ARS); vacío = no se muestra la barra
   const PACKS = {
-    1:  { label: 'Unidad',  units: 1,  discount: 0 },
-    6:  { label: 'Pack x6', units: 6,  discount: 0.10 },
-    12: { label: 'Pack x12', units: 12, discount: 0.18 },
+    6: { label: 'Pack x6', units: 6, discount: 0 }, // 1,5 L
+    8: { label: 'Pack x8', units: 8, discount: 0 }, // 500 ml
   };
 
   // Tienda Nube: completar con los links reales. Mientras estén vacíos, "Si sos consumidor" lleva al panel de compra.
@@ -54,7 +53,8 @@
   const qtyOut = $('#qty');
   const priceEl = $('#price');
   const priceUnit = $('#priceUnit');
-  const selectedPack = () => document.querySelector('input[name="pack"]:checked').value;
+  // cada formato se vende en un solo pack: 1,5 L x6 · 500 ml x8
+  const selectedPack = () => { const f = document.querySelector('input[name="fmt"]:checked'); return f ? f.dataset.pack : '6'; };
   const selectedFmt = () => { const f = document.querySelector('input[name="fmt"]:checked'); return f ? f.value : ''; };
   // clave del carrito: "pack@formato" (ej. "6@1,5 L")
   const packOf = (key) => String(key).split('@')[0];
@@ -68,16 +68,16 @@
       ? 'por unidad'
       : `${PACKS[k].label} · ${money(packPrice(k) / PACKS[k].units)} c/u`;
   }
-  document.querySelectorAll('input[name="pack"]').forEach((r) => r.addEventListener('change', renderPrice));
+  document.querySelectorAll('input[name="fmt"]').forEach((r) => r.addEventListener('change', renderPrice));
   $('#qtyMinus').addEventListener('click', () => { qty = Math.max(1, qty - 1); qtyOut.textContent = qty; });
   // packs: hasta 10 por compra; para más, se coordina por WhatsApp
   const MAX_PACKS = 10;
-  const qtyMax = () => (selectedPack() === '1' ? 99 : MAX_PACKS);
+  const qtyMax = () => MAX_PACKS;
   $('#qtyPlus').addEventListener('click', () => {
     if (qty >= qtyMax()) { toast('¿Más de 10 packs? Escribinos y lo coordinamos con vos.'); $('#bulkNote').classList.add('flash'); setTimeout(() => $('#bulkNote').classList.remove('flash'), 1600); return; }
     qty += 1; qtyOut.textContent = qty;
   });
-  document.querySelectorAll('input[name="pack"]').forEach((r) => r.addEventListener('change', () => { qty = Math.min(qty, qtyMax()); qtyOut.textContent = qty; }));
+  document.querySelectorAll('input[name="fmt"]').forEach((r) => r.addEventListener('change', () => { qty = Math.min(qty, qtyMax()); qtyOut.textContent = qty; }));
   renderPrice();
 
   /* =========================================================
@@ -119,8 +119,9 @@
     drawer.classList.toggle('empty', keys.length === 0);
     $('#cartCount').textContent = units;
     $('#subtotal').textContent = money(subtotal);
-    document.querySelector('.ship-meter').hidden = !HAS_PRICE;
-    $('#shipMsg').hidden = !HAS_PRICE;
+    const showShip = HAS_PRICE && typeof FREE_SHIP === 'number';
+    document.querySelector('.ship-meter').hidden = !showShip;
+    $('#shipMsg').hidden = !showShip;
     const missing = FREE_SHIP - subtotal;
     $('#shipFill').style.width = `${clamp(subtotal / FREE_SHIP) * 100}%`;
     $('#shipMsg').textContent = missing > 0
