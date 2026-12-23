@@ -4,15 +4,6 @@
   /* =========================================================
      CONFIG
      ========================================================= */
-  const FRAME_COUNT = 248;
-  const INTRO_FRAMES = 86;   // muro → puño → salto (clip generado) antes de empalmar con el video
-  const FPS = 24;
-  // Un solo archivo de video (todos los cuadros son keyframes → se puede adelantar
-  // y retroceder cuadro a cuadro). 1920px en escritorio, 1280px en móvil.
-  const VIDEO_SRC = window.matchMedia('(max-width: 820px)').matches ? 'hero-m.mp4?v=6' : 'hero.mp4?v=4'; // subir ?v= cada vez que cambie el video
-  const VIDEO_END = 0.84;    // % del recorrido del hero que ocupa el video
-  const REVEAL_LEN = 0.16;   // % del recorrido en el que aparece el panel de compra
-  const PLAY_MS = 5400;      // duración de la reproducción automática con 1 scroll
   const UNIT_PRICE = null;   // precio por unidad: completar cuando esté definido (ej. 15)
   const CURRENCY = '$';
   const FREE_SHIP = 150;
@@ -33,346 +24,18 @@
   const packPrice = (k) => (HAS_PRICE ? PACKS[k].units * UNIT_PRICE * (1 - PACKS[k].discount) : 0);
 
   /* =========================================================
-     SCROLL-SCRUBBED IMAGE SEQUENCE
+     HERO ESTÁTICO + SECCIÓN DE COMPRA
      ========================================================= */
-  const hero = $('#hero');
-  const stage = $('.stage');
-  const canvas = $('#seq');
-  const ctx = canvas.getContext('2d');
-  const shade = $('#shade');
-  const reveal = $('.reveal');
-  const hint = $('#hint');
-  const loader = $('#loader');
-  const loaderFill = $('#loaderFill');
-  const progressFill = $('#progressFill');
+  const buySec = $('#comprar');
+  const playing = false;
+  const heroEnd = () => buySec.offsetTop; // a partir de acá ya se vio el panel de compra
 
-  let loaded = 0;        // 0..FRAME_COUNT (progreso de descarga del video)
-  let current = 0;      // frame suavizado
-  let target = 0;       // frame objetivo según scroll
-  let lastDrawn = -1;
-  let heroP = 0;
-
-  // ---- video fuente (oculto); se dibuja en el canvas ----
-  const video = document.createElement('video');
-  video.muted = true;
-  video.playsInline = true;
-  video.setAttribute('playsinline', '');
-  video.setAttribute('muted', '');
-  video.preload = 'auto';
-  let videoReady = false;
-  let shownFrame = -1;   // cuadro que el video tiene decodificado ahora
-  let wantFrame = 0;     // cuadro que queremos ver
-  let seeking = false, seekingFrame = -1;
-
-  function onProgress() {
-    loaderFill.style.width = `${(loaded / FRAME_COUNT) * 100}%`;
-    if (loaded >= FRAME_COUNT) {
-      loader.classList.add('done');
-      lastDrawn = -1;
-      readScroll();
-    }
-  }
-
-  function doSeek() {
-    if (!videoReady || seeking || !Number.isFinite(wantFrame)) return;
-    const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : FRAME_COUNT / FPS;
-    seeking = true;
-    seekingFrame = wantFrame;
-    video.currentTime = Math.min((seekingFrame + 0.5) / FPS, dur - 0.001);
-  }
-  video.addEventListener('seeked', () => {
-    seeking = false;
-    shownFrame = seekingFrame;
-    paint();
-    if (wantFrame !== shownFrame) doSeek();
-  });
-  video.addEventListener('loadeddata', () => {
-    videoReady = true;
-    resize();
-    readScroll();
-    doSeek();
-  });
-
-  // Descargamos el video completo (barra de carga real y búsqueda instantánea).
-  // Si el servidor no permite fetch (CORS), lo cargamos directo.
-  async function preload() {
-    try {
-      const res = await fetch(VIDEO_SRC);
-      if (!res.ok || !res.body) throw new Error('fetch');
-      const total = Number(res.headers.get('content-length')) || 0;
-      const reader = res.body.getReader();
-      const chunks = []; let got = 0;
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value); got += value.length;
-        if (total) { loaded = Math.min(FRAME_COUNT - 1, Math.floor((got / total) * FRAME_COUNT)); onProgress(); }
-      }
-      video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
-    } catch (_) {
-      video.src = VIDEO_SRC;
-    }
-    loaded = FRAME_COUNT; onProgress();
-  }
-  /* =========================================================
-     PANTALLA DE CARGA · "Recarga de poder"
-     Dura al menos 3 s y no se va hasta que el video está listo
-     (así el scroll nunca se traba). Avanza con la descarga real.
-     ========================================================= */
-  const splash = document.getElementById('splash');
-  const MIN_SPLASH = 3000, MAX_SPLASH = 20000;
-  const splashT0 = performance.now();
-  let shown = 0, splashDone = false, splashFinished = false;
-  const MSGS = [[0, 'Cargando vitaminas B'], [0.25, 'Activando taurina'], [0.5, 'Sumando inositol'], [0.75, 'Encendiendo la cafeína']];
-  function splashStep() {
-    if (!splash || splashDone) return;
-    const el = performance.now() - splashT0;
-    const ready = videoReady && hdBottle.complete;
-    const real = ready ? 1 : Math.min(0.96, loaded / FRAME_COUNT);
-    const goal = Math.min(real, el / MIN_SPLASH);
-    shown += (goal - shown) * 0.12;
-    if (goal - shown < 0.002) shown = goal;
-    splash.style.setProperty('--p', shown.toFixed(4));
-    document.getElementById('splashPct').textContent = Math.round(shown * 100);
-    const msg = shown >= 0.995 ? '¡Poder recargado!' : MSGS.filter((m) => shown >= m[0]).pop()[1];
-    const msgEl = document.getElementById('splashMsg');
-    if (msgEl.textContent !== msg) msgEl.textContent = msg;
-    if ((shown >= 0.995 && ready) || el > MAX_SPLASH) return finishSplash();
-    setTimeout(splashStep, 16);
-  }
-  function finishSplash() {
-    splashDone = true;
-    splash.style.setProperty('--p', 1);
-    document.getElementById('splashPct').textContent = 100;
-    document.getElementById('splashMsg').textContent = '¡Poder recargado!';
-    splash.classList.add('charged');
-    setTimeout(() => {
-      splash.classList.add('open');
-      document.documentElement.classList.remove('is-loading');
-      window.scrollTo(0, 0);
-      readScroll();
-      setTimeout(() => { splash.remove(); splashFinished = true; }, 1300);
-    }, 650);
-  }
-  setTimeout(splashStep, 0); // después de que se declare todo el resto
-
-  // iOS: un play/pause en el primer toque "despierta" el decodificador
-  const wake = () => { video.play().then(() => video.pause()).catch(() => {}); window.removeEventListener('touchstart', wake); };
-  window.addEventListener('touchstart', wake, { passive: true });
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(stage.clientWidth * dpr);
-    canvas.height = Math.round(stage.clientHeight * dpr);
-    lastDrawn = -1;
-  }
-
-  // Botella HD (recortada) registrada sobre el último frame del video.
-  // Coordenadas en píxeles del video original (1280×720).
-  const HD = { x: 878, y: 55.8, w: 989 * 0.392, h: 1591 * 0.392 };
-  const hdBottle = new Image();
-  hdBottle.decoding = 'async';
-  hdBottle.onload = () => { lastDrawn = -1; };
-  hdBottle.src = 'bottle-hd.webp';
-  let hdAlpha = 0, lastHdAlpha = -1;
-
-  // dibujamos la posición fraccional: frame base + el siguiente mezclado (movimiento más suave)
-  function render() {
-    const f = Math.round(current);
-    if (f !== wantFrame) { wantFrame = f; doSeek(); }
-    if (shownFrame !== lastDrawn || Math.abs(hdAlpha - lastHdAlpha) > 0.004) paint();
-  }
-  function paint() {
-    if (shownFrame < 0) return;
-    draw(shownFrame); lastDrawn = shownFrame; lastHdAlpha = hdAlpha;
-  }
-
-  // [cuadro, foco horizontal 0..1] para pantallas angostas
-  const CAM = [[0, 0.73], [10, 0.73], [20, 0.27], [40, 0.2], [70, 0.27], [88, 0.3], [100, 0.72], [124, 0.72], [142, 0.72], [180, 0.82], [FRAME_COUNT - 1, 0.86]];
-  // cuánto se aleja la cámara del celular para que entre "PUSH YOUR LIMITS" completo (1 = titular entero)
-  const WIDE = [[0, 1], [10, 1], [22, 0], [88, 0], [100, 1], [126, 1], [146, 0], [FRAME_COUNT - 1, 0]];
-  function kf(arr, i) {
-    for (let n = 1; n < arr.length; n++) {
-      if (i <= arr[n][0]) {
-        const [a, fa] = arr[n - 1], [b, fb] = arr[n];
-        const t = clamp((i - a) / (b - a)); const e = t * t * (3 - 2 * t);
-        return fa + (fb - fa) * e;
-      }
-    }
-    return arr[arr.length - 1][1];
-  }
-  function camFollow(i) {
-    for (let n = 1; n < CAM.length; n++) {
-      if (i <= CAM[n][0]) {
-        const [a, fa] = CAM[n - 1], [b, fb] = CAM[n];
-        const t = clamp((i - a) / (b - a)); const e = t * t * (3 - 2 * t);
-        return fa + (fb - fa) * e;
-      }
-    }
-    return CAM[CAM.length - 1][1];
-  }
-
-  function draw(i) {
-    const img = video;
-    if (!img.videoWidth) return;
-    const cw = canvas.width, ch = canvas.height;
-    const iw = img.videoWidth, ih = img.videoHeight;
-    const cover = Math.max(cw / iw, ch / ih);
-    const vis0 = cw / (iw * cover);
-    const k0 = clamp((vis0 - 0.3) / 0.45);
-    // celular: al inicio se aleja un poco para que entre el titular completo,
-    // y se acerca a la acción cuando el puño rompe el muro
-    const zFit = Math.min(1, vis0 / 0.46);
-    const wide = kf(WIDE, i);
-    const zMob = zFit + (1 - zFit) * (1 - wide);
-    const scale = cover * (1 - (1 - zMob) * (1 - k0));
-    const dw = iw * scale, dh = ih * scale;
-    // en pantallas angostas seguimos la acción: texto/hombre → botella
-    // intro: arranca sobre el muro (izquierda); después sigue al hombre, el texto y la botella
-    // cuanto menos ancho se ve (celular), más se acerca al muro; en escritorio queda centrado
-    const k = k0;                                          // 0 = celular · 1 = pantalla ancha
-    // pantalla ancha: encuadre casi fijo
-    const desk = i < INTRO_FRAMES
-      ? 0.5 + 0.05 * (i / INTRO_FRAMES)
-      : 0.55 + 0.3 * Math.pow((i - INTRO_FRAMES) / (FRAME_COUNT - 1 - INTRO_FRAMES), 1.5);
-    // celular: la cámara sigue la acción (titular → puño → salto → empuje → botella)
-    let focusX = desk * k + camFollow(i) * (1 - k);
-    // al inicio, que el titular entre completo (borde derecho del texto ≈ 95% del cuadro)
-    const need = 0.955 - (cw / dw) / 2;
-    focusX += (Math.max(focusX, need) - focusX) * wide;
-    const dx = Math.min(0, Math.max(cw - dw, cw / 2 - dw * focusX));
-    const dy = (ch - dh) / 2;
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.fillStyle = '#f6d502';
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.drawImage(img, dx, dy, dw, dh);
-    if (dy > 0.5) { // bandas arriba/abajo: se estira el borde del video (fondo amarillo liso)
-      ctx.drawImage(img, 0, 0, iw, 2, dx, 0, dw, dy + 1);
-      ctx.drawImage(img, 0, ih - 2, iw, 2, dx, dy + dh - 1, dw, ch - dy - dh + 1);
-    }
-    if (i === FRAME_COUNT - 1 && hdAlpha > 0 && hdBottle.complete && hdBottle.naturalWidth) {
-      const k = dw / 1280;
-      ctx.globalAlpha = hdAlpha;
-      ctx.drawImage(hdBottle, dx + HD.x * k, dy + HD.y * k, HD.w * k, HD.h * k);
-      ctx.globalAlpha = 1;
-    }
-  }
-
-  function readScroll() {
-    const rect = hero.getBoundingClientRect();
-    const total = Math.max(1, hero.offsetHeight - window.innerHeight);
-    heroP = clamp(-rect.top / total) || 0;
-    target = clamp(heroP / VIDEO_END) * (FRAME_COUNT - 1);
-
-    const r = clamp((heroP - VIDEO_END) / REVEAL_LEN);
-    const eased = r * r * (3 - 2 * r);
-    hdAlpha = clamp(r * 1.6);
-    stage.style.setProperty('--r', eased.toFixed(4));
-    shade.style.opacity = (eased * 0.92).toFixed(3);
-    reveal.classList.toggle('active', r > 0.6);
-    progressFill.style.height = `${heroP * 100}%`;
-    hint.classList.toggle('show', heroP < 0.015 && loaded > 20);
-    if (heroP > 0.02) loader.classList.add('done');
-    // si rAF está pausado (pestaña en segundo plano), dibujamos directo
-    if (performance.now() - lastTick > 120) {
-      current = target;
-      render();
-    }
-  }
-
-  let lastTick = 0;
-  function tick(now) {
-    lastTick = now || performance.now();
-    current = playing ? target : current + (target - current) * 0.16;
-    if (Math.abs(target - current) < 0.01) current = target;
-    render();
-    requestAnimationFrame(tick);
-  }
-
-  window.addEventListener('scroll', readScroll, { passive: true });
-  window.addEventListener('resize', () => { resize(); readScroll(); });
-  preload();
-  readScroll();
-  current = target;
-  requestAnimationFrame(tick);
-
-  /* =========================================================
-     UN SOLO SCROLL: el primer gesto reproduce todo el video
-     hasta el panel de compra; scrollear hacia arriba lo rebobina.
-     ========================================================= */
-  let playing = false;
-  let lockUntil = 0;
-  const heroEnd = () => hero.offsetTop + hero.offsetHeight - window.innerHeight;
-  const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2; // easeInOutSine: arranque y frenado suaves
-
-  // rAF con respaldo por timer (si el navegador pausa rAF, la animación igual termina)
-  function nextFrame(fn) {
-    let done = false;
-    requestAnimationFrame((t) => { if (!done) { done = true; fn(t); } });
-    setTimeout(() => { if (!done) { done = true; fn(performance.now()); } }, 60);
-  }
-
-  function playTo(y, dur) {
-    playing = true;
-    const y0 = window.scrollY;
-    const t0 = performance.now();
-    const step = (now) => {
-      const t = clamp((now - t0) / dur);
-      window.scrollTo(0, y0 + (y - y0) * ease(t));
-      readScroll();
-      if (t < 1) nextFrame(step);
-      else { playing = false; lockUntil = performance.now() + 450; }
-    };
-    nextFrame(step);
-  }
-
-  // dir: 1 abajo, -1 arriba. Devuelve true si el gesto lo manejamos nosotros.
-  function intent(dir) {
-    const now = performance.now();
-    if (document.documentElement.classList.contains('is-loading')) return true; // cargando: no scrollear
-    if (playing || now < lockUntil) { lockUntil = Math.max(lockUntil, now + 180); return true; }
-    const y = window.scrollY, end = heroEnd();
-    if (dir > 0 && y < end - 2) {
-      playTo(end, Math.max(500, PLAY_MS * (1 - y / end)));
-      return true;
-    }
-    if (dir < 0 && y > 2 && y <= end + 2) {
-      playTo(0, Math.max(500, PLAY_MS * 0.7 * (y / end)));
-      return true;
-    }
-    return false;
-  }
-
-  window.addEventListener('wheel', (e) => {
-    if (document.body.classList.contains('cart-open') || document.body.classList.contains('modal-open') || Math.abs(e.deltaY) < 1) return;
-    if (intent(Math.sign(e.deltaY))) e.preventDefault();
-  }, { passive: false });
-
-  let touchY = null;
-  window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchmove', (e) => {
-    if (touchY === null || document.body.classList.contains('cart-open') || document.body.classList.contains('modal-open')) return;
-    const dy = touchY - e.touches[0].clientY;
-    if (playing || performance.now() < lockUntil) { e.preventDefault(); return; }
-    if (Math.abs(dy) > 10 && intent(Math.sign(dy))) { e.preventDefault(); touchY = null; }
-  }, { passive: false });
-  window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.target.closest('input, textarea, select, button') || document.body.classList.contains('modal-open')) return;
-    const down = ['ArrowDown', 'PageDown', ' '].includes(e.key);
-    const up = ['ArrowUp', 'PageUp'].includes(e.key);
-    if ((down || up) && intent(down ? 1 : -1)) e.preventDefault();
-  });
-
-  // links a "#comprar" → final del hero (donde aparece el producto)
+  // links a "#comprar" → sección de compra (con tienda cargada, salen a Tiendanube)
   function goToBuy(e) {
-    if (e.currentTarget.dataset.tn && TIENDANUBE_URL) return; // con tienda cargada, el link sale a Tiendanube
+    if (e.currentTarget.dataset.tn && TIENDANUBE_URL) return;
     e.preventDefault();
     closeCart();
-    const end = heroEnd();
-    playTo(end, window.scrollY < end ? PLAY_MS * (1 - window.scrollY / end) : 900);
+    goToSection(buySec);
   }
   document.querySelectorAll('a[href="#comprar"]').forEach((a) => a.addEventListener('click', goToBuy));
 
@@ -536,7 +199,7 @@
      SNAP SUAVE: al dejar de scrollear, la página se acomoda en la
      sección más cercana (nunca queda mitad y mitad). El hero no se toca.
      ========================================================= */
-  const snapSections = () => [...document.querySelectorAll('.split, .formula-sec, .history, .biz, .faq, .contact')];
+  const snapSections = () => [...document.querySelectorAll('.hero, .buy-sec, .split, .formula-sec, .history, .biz, .faq, .contact')];
   let snapT;
   // Snap por dirección: un scroll corto hacia abajo lleva a la sección siguiente,
   // uno hacia arriba a la anterior (no hace falta "empujar" media pantalla).
@@ -545,8 +208,7 @@
     // mientras se está deslizando hacia una sección, no re-evaluar (evita idas y vueltas)
     if (performance.now() < snapUntil && Math.abs(window.scrollY - settledY) > 3) return;
     if (navigating || playing || document.body.classList.contains('cart-open') || document.body.classList.contains('modal-open')) return;
-    const y = window.scrollY, vh = window.innerHeight, end = heroEnd();
-    if (y < end + 2) { settledY = y; return; } // zona del hero: la maneja la reproducción
+    const y = window.scrollY, vh = window.innerHeight;
     const maxY = document.documentElement.scrollHeight - vh;
     // si una sección alta cubre toda la pantalla, el usuario está leyendo: no mover
     for (const el of snapSections()) {
@@ -560,7 +222,7 @@
       stops.push(el.offsetTop);
       if (el.offsetHeight > vh + 40) stops.push(el.offsetTop + el.offsetHeight - vh);
     });
-    const targets = [end, ...stops, maxY].sort((p, q) => p - q);
+    const targets = [0, ...stops, maxY].sort((p, q) => p - q);
     // si ya está justo al inicio de una sección (ej. llegó por un link del menú), queda ahí
     if (targets.some((t) => Math.abs(t - y) <= 3)) { settledY = y; return; }
     const moved = y - settledY;

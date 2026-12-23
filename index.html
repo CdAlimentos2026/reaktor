@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR" class="is-loading">
+<html lang="es-AR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,26 +57,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=46">
+    <link rel="stylesheet" href="styles.css?v=47">
 </head>
 <body>
-
-  <!-- PANTALLA DE CARGA · "Recarga de poder" -->
-  <div class="splash" id="splash" role="status" aria-live="polite" aria-label="Cargando Reaktor">
-    <div class="splash-half splash-top"></div>
-    <div class="splash-half splash-bottom"></div>
-    <div class="splash-inner">
-      <img src="logo-reaktor-light.png?v=1" alt="Reaktor energy drink" class="splash-logo">
-      <div class="halo" aria-hidden="true">
-        <img src="halo-reaktor.png?v=1" alt="" class="halo-empty">
-        <img src="halo-reaktor.png?v=1" alt="" class="halo-full">
-        <i class="halo-line"></i>
-      </div>
-      <p class="splash-title">Recargando <b>poder</b></p>
-      <p class="splash-pct"><span id="splashPct">0</span>%</p>
-      <p class="splash-msg" id="splashMsg">Cargando vitaminas B</p>
-    </div>
-  </div>
 
   <!-- NAV -->
   <header class="nav">
@@ -104,31 +87,23 @@
     </div>
   </header>
 
-  <!-- SCROLLYTELLING HERO -->
-  <p class="sr-only">Reaktor energy drink: un hombre rompe un muro y empuja el titular «Push your limits», que se transforma en la botella de Reaktor Original.</p>
-  <section class="hero" id="hero">
-    <div class="stage">
-      <canvas id="seq" aria-label="Animación Reaktor: push your limits"></canvas>
-      <div class="stage-shade" id="shade"></div>
+  <!-- HERO ESTÁTICO -->
+  <section class="hero hero-static" id="hero" aria-label="Reaktor · Push your limits">
+    <h1 class="sr-only">Reaktor energy drink · Push your limits</h1>
+    <img class="hero-img" src="hero-push.webp?v=1" alt="Un hombre salta y empuja el titular «Push your limits»" width="1920" height="1080" fetchpriority="high">
+    <div class="hero-cta">
+      <a href="#comprar" class="add-btn hero-btn">Comprar ahora</a>
+    </div>
+  </section>
 
-      <div class="loader" id="loader">
-        <div class="loader-bar"><i id="loaderFill"></i></div>
-        <span>Cargando energía…</span>
-      </div>
-
-      <div class="scroll-hint" id="hint">
-        <span>Scrolleá</span>
-        <i></i>
-      </div>
-
-      <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
-
-      <!-- PRODUCT REVEAL (aparece cuando termina el video) -->
-      <div class="reveal" id="comprar">
+  <!-- COMPRA -->
+  <section class="buy-sec" id="comprar">
+    <div class="stage-shade"></div>
+      <div class="reveal active">
 
         <aside class="buy" id="buyPanel">
           <p class="eyebrow">Energía para tu cancha</p>
-          <h1 class="buy-title"><img src="logo-reaktor-wordmark.png?v=1" alt="Reaktor" class="buy-logo"> <small>Original</small></h1>
+          <h2 class="buy-title"><img src="logo-reaktor-wordmark.png?v=1" alt="Reaktor" class="buy-logo"> <small>Original</small></h2>
 
           <div class="price-row">
             <span class="price" id="price">Precio</span>
@@ -167,7 +142,6 @@
         </aside>
         <div class="bottle-wrap" aria-hidden="true"></div>
       </div>
-    </div>
   </section>
 
   <!-- REAKTOR · marca, versiones y origen (primera sección del menú) -->
@@ -533,6 +507,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=38"></script>
+  <script src="app.js?v=39"></script>
 </body>
 </html>
